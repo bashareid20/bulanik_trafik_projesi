@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulanık Mantık Trafik Işığı Kontrolü — Sunum ve Canlı Simülasyon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">Vatchova &amp; Boneva (2023) · Mathematics</span>
+      <h1>Bulanık Mantıkla Trafik Işığı Kontrolü</h1>
+    </div>
+    <nav class="tabs">
+      <button id="tab-slides" class="tab-btn active" onclick="switchView('slides')">Sunum Slaytları (9)</button>
+      <button id="tab-demo" class="tab-btn" onclick="switchView('demo')">Canlı Simülasyon</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- SUNUM MODU -->
+    <section id="view-slides" class="view active">
+      <div class="slide-card" id="slide-content"></div>
+
+      <div class="slide-controls">
+        <button class="btn secondary" onclick="prevSlide()">← Önceki</button>
+        <span id="slide-counter" class="counter">1 / 9</span>
+        <button class="btn primary" onclick="nextSlide()">Sonraki →</button>
+      </div>
+
+      <details class="speaker-notes" open>
+        <summary>Konuşmacı Notu (Bu Slaytta Ne Söyleyeceğim?)</summary>
+        <p id="speaker-note-text"></p>
+      </details>
+    </section>
+
+    <!-- CANLI SİMÜLASYON MODU -->
+    <section id="view-demo" class="view">
+      <div class="demo-grid">
+        <div class="panel controls-panel">
+          <h2>Giriş Parametreleri (Araç / Saat)</h2>
+          <p class="muted">Toplam sabit çevrim süresi: <strong>u₁ + u₂ = 100 sn</strong></p>
+
+          <div class="control-group">
+            <label for="slider-e1">
+              Ana Cadde Araç Sayısı (e₁): <strong id="val-e1">1125</strong> araç/sa
+            </label>
+            <input type="range" id="slider-e1" min="0" max="1200" step="5" value="1125" oninput="updateSimulation()" />
+          </div>
+
+          <div class="control-group">
+            <label for="slider-e2">
+              Ters Yol Araç Sayısı (e₂): <strong id="val-e2">572</strong> araç/sa
+            </label>
+            <input type="range" id="slider-e2" min="0" max="1200" step="5" value="572" oninput="updateSimulation()" />
+          </div>
+
+          <div class="preset-buttons">
+            <button class="btn secondary" onclick="setScenario(1125, 572)">Makale Örneği (1125 / 572)</button>
+            <button class="btn secondary" onclick="setScenario(950, 200)">Ana Cadde Yoğun (950 / 200)</button>
+            <button class="btn secondary" onclick="setScenario(250, 980)">Ters Yol Yoğun (250 / 980)</button>
+            <button class="btn secondary" onclick="setScenario(1050, 1050)">İki Yol Doygun (1050 / 1050)</button>
+          </div>
+
+          <div class="results-box">
+            <h3>Hesaplanan Yeşil Işık Süreleri</h3>
+            <div class="result-row fuzzy">
+              <span>Mamdani Bulanık (u₁):</span>
+              <strong id="res-fuzzy-u1">62.0 sn</strong>
+            </div>
+            <div class="result-row">
+              <span>Bulanık Ters Yol (u₂ = 100 - u₁):</span>
+              <strong id="res-fuzzy-u2">38.0 sn</strong>
+            </div>
+            <hr />
+            <div class="result-row classic">
+              <span>Klasik Orantılı (u₁):</span>
+              <strong id="res-classic-u1">66.3 sn</strong>
+            </div>
+            <div class="result-row">
+              <span>Klasik Ters Yol (u₂):</span>
+              <strong id="res-classic-u2">33.7 sn</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel visual-panel">
+          <h2>Çıkış Üyelik Fonksiyonu ve Ağırlık Merkezi (COA)</h2>
+          <canvas id="coa-canvas" width="680" height="260"></canvas>
+
+          <div class="sub-grid">
+            <div>
+              <h3>1. Bulanıklaştırma Dereceleri</h3>
+              <ul id="fuzzification-list" class="info-list"></ul>
+            </div>
+            <div>
+              <h3>2. Tetiklenen Kurallar (VE = min)</h3>
+              <ul id="rules-list" class="info-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="fuzzy_engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
